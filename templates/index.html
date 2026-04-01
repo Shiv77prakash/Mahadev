@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Video Verification</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="hackathon-badge">🚀 Hackathon Finalist</div>
+    <div class="main-card">
+        <h1>🎥 AI Video Verification System</h1>
+        <h2>Upload Video</h2>
+        <div class="upload-section">
+            <label for="fileInput" class="file-label">📁 Choose File</label>
+            <input type="file" id="fileInput" class="custom-file-input" accept="video/*,image/*">
+            <span id="fileName" style="margin-left:10px;font-size:1rem;"></span>
+        </div>
+        <div>
+            <button class="action-btn" id="verifyBtn" onclick="verifyFile()">🔍 Verify</button>
+            <button class="action-btn" id="storeBlockchainBtn" onclick="storeOnBlockchain()">🔗 Store on Blockchain</button>
+        </div>
+        <div id="result-box">
+            <div id="loader" class="loader" style="display:none;"></div>
+            <h2 id="result"></h2>
+            <p id="confidence"></p>
+            <div id="statusArea"></div>
+            <p id="hash"></p>
+            {% if result %}
+            <h3>Prediction: {{ result }}</h3>
+            <p>Hash: {{ hash }}</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <script>
+        // Show selected file name
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const fileName = e.target.files[0] ? e.target.files[0].name : '';
+            document.getElementById('fileName').textContent = fileName;
+        });
+        // Make label clickable
+        document.querySelector('.file-label').addEventListener('click', function() {
+            document.getElementById('fileInput').click();
+        });
+    </script>
+</body>
+</html>
